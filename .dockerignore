@@ -1,0 +1,13 @@
+.env.*
+node_modules
+session
+sessions
+tmp
+temp
+logs
+*.log
+.git
+.updates
+database/env.json
+database/apis.json
+database/telegram.json

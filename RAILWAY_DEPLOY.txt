@@ -1,0 +1,169 @@
+ABDUL MD — RAILWAY + TELEGRAM GUIDE
+
+A) TELEGRAM BOT BANAYEIN
+1. Telegram par @BotFather → /newbot → token copy karein.
+
+B) GITHUB
+2. PRIVATE GitHub repo banayein aur ye sari files upload karein (.env upload NA karein).
+   Dockerfile repo ke root mein honi chahiye.
+
+C) RAILWAY
+3. New Project → Deploy from GitHub repo → apna repo.
+4. Variables → Raw Editor (.env.example dekhein). Zaroori:
+     DATA_DIR=/app/data
+     OWNER_NUMBER=923079908206
+     OWNER_MENU_PASSWORD=strong-password
+     TELEGRAM_BOT_TOKEN=token
+     TELEGRAM_OWNER_ID=aap-ki-id      (optional)
+5. Service par Volume add karein, Mount Path: /app/data
+6. Settings → Deploy → Healthcheck Path: /health  (timeout 300)
+   Settings → Networking → Generate Domain
+7. Sirf 1 replica rakhein (warna WhatsApp session kharab hota hai).
+
+D) PEHLI DAFA
+8. Telegram bot mein Start dabayein. TELEGRAM_OWNER_ID khali ho to "Owner Claim" button dabakar Deploy Logs wala code bhejein.
+9. Main bot: Admin Panel → Pair Main Bot (ya website → Menu).
+10. Users ke liye pairing: Admin Panel → Public Pair: ON (default OFF).
+
+E) UPDATE
+- Naya code GitHub par push karein → Railway khud redeploy karta hai; sessions Volume mein safe.
+- Paired user WhatsApp par .update likhe → us ka bot restart ho kar latest code par aa jata hai.
+- Owner .update → plugins reload + GitHub check.  .update restart → server restart.
+
+F) TELEGRAM BUTTONS (commands likhne ki zaroorat nahi, sirf pehli dafa Start)
+Menu : Pair, Unpair, Pair List, Status, Update, Restart My Bot, APIs, Support, Help, Admin Panel
+Admin: Users, Admin List, All Pairs, Servers, Broadcast, Premium, Ban, Unban, API List, Update
+Owner: Add/Delete API, Add/Remove Admin, Public Pair, Set Limit, Pair Main Bot, Backup,
+       Upload Update, Update History, Rollback, Restart Server
+Colours: green = add/confirm, red = delete/ban/cancel, blue = baqi (Telegram app updated honi chahiye)
+
+G) NAYI API
+- Name + Key: Admin Panel → Add API → Naya Name + Key. (naam GEMINI_API_KEY jaisa ho to features khud use karte hain)
+- Custom URL: https://site.com/api?q={q}&key={key}  → WhatsApp: .api naam text | Telegram: APIs button -> Run
+  Nayi key ka naam sirf save hota hai; koi purana feature usay tabhi use karega jab us ka code wohi naam parhta ho.
+
+H) TELEGRAM SE ZIP UPDATE (sirf owner)
+- Zip mein sirf nayi/badli files: update.txt, plugins/..., lib/...  (20MB tak)
+- Bot ko zip bhejein -> preview -> Install + Restart. Syntax error ho to install nahi hoti.
+- Bot start na ho to auto rollback; Rollback Update button se khud bhi; Update History button.
+- Paired user WhatsApp par .update likhe to naye changes ka message milta hai.
+- package.json / naye npm packages ke liye GitHub deploy zaroori hai. File delete karna zip se nahi hota.
+- Volume (/app/data) zaroori hai. Start command: node start.js
+- GitHub par wohi file badal kar deploy karein to GitHub wali version lagti hai.
+
+I) NAYI API -> WHATSAPP COMMAND
+Admin Panel -> Add API -> "Nayi API -> WhatsApp command" -> naam (weather) -> URL (https://site.com/x?q={q}&key={key}) -> key
+-> "Sab paired users" ya "Sirf owner". WhatsApp par: .weather Lahore   (list: .apilist)
+Jawab text, JSON (result/data/message...), image, video ya audio ho sakta hai. Sirf GET APIs.
+
+J) .ENV TELEGRAM SE (sirf owner)
+Admin Panel -> .env Settings: Add/Edit, Paste, Delete. Ya .env file bot ko attach kar ke bhejein -> Save -> Restart.
+Values Volume mein database/env.json mein rehti hain aur Railway Variables se upar chalti hain.
+Ye sirf Railway se set hote hain: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, DATA_DIR, PORT, RAILWAY_*, NODE_OPTIONS, PATH.
+
+
+====================================================================
+ABDUL MD v6.6.0 — TELEGRAM PAIRING FIX + 3D PAIR SITE + SERVER CRUD
+====================================================================
+1. Telegram Pairing Fixed:
+   - Removed non-standard keyboard `style` fields & added automatic HTTP-400 fallback in lib/tg/client.js
+   - Added startup `deleteWebhook` to prevent 409 Conflict / stuck polling
+   - Enabled Public Pairing by default (owner can toggle ON/OFF in Admin Panel)
+   - Added Interactive Server Picker + Direct QR Image Pairing (/pairqr)
+
+2. Dynamic Server Management (Min 0 – Max 50 Slots per Server):
+   - Persistent storage in <DATA_DIR>/database/servers.json (survives Railway redeploys)
+   - Telegram Owner Commands & Inline Buttons (/servers or Admin Panel -> Manage Servers):
+       /addserver Name|Slots|Region      (e.g. /addserver Abdul VIP|50|Singapore)
+       /editserver ID|name|NewName
+       /editserver ID|slots|25           (0 = Lock, max 50)
+       /editserver ID|region|Pakistan
+       /editserver ID|status|on          (or off for maintenance)
+       /delserver ID
+   - Also synced live with the 3D Pairing Website & Owner Web Panel!
+
+3. New Telegram Bot Features:
+   - /pairqr       -> Direct WhatsApp QR Code image pairing inside Telegram
+   - /sysinfo      -> Live RAM, CPU load, Uptime, Servers & Connected Slots Monitor
+   - /verify       -> Approve/Verify or Unverify paired WhatsApp numbers from Telegram
+   - /forcejoin    -> Manage ForceJoin channels & groups right from Telegram
+   - /branding     -> Update Bot Name, Owner Name, Bio, Footer & Promo from Telegram
+   - /kick         -> Force-disconnect any paired number and free its slot
+
+4. Abdul MD 3D Effects & Elements Pairing Website:
+   - Three.js 3D WebGL wireframe core, orbital rings, floating 3D crystals & starfield
+   - CSS 3D floating geometric cubes, neon emerald/gold glassmorphism & interactive 3D card tilt
+   - Auto-refreshes server list every 8 seconds with Telegram Bot changes
+
+====================================================================
+ABDUL MD v6.7.0 — ENHANCED OWNER REDIRECT AUTO-VERIFICATION SYSTEM
+====================================================================
+- Early Auto-Verify Hook in bot.js (runs BEFORE grouptools/afk/hooks so VERIFY is never missed)
+- Blocks BOTH commands & passive hooks on unverified sub-bots; replies with Owner Redirect Link
+- Smart 3D Auto-Redirect Landing Page (/s<OWNER>/<PHONE>, /v/<PHONE>, /verify/<PHONE>) with OG preview + instant wa.me & whatsapp:// deep-link
+- HMAC Anti-Spoof Tag (VERIFY <phone> #<4HEX>) for reliable @lid + phone binding
+- Offline Main-Bot Safety Fallback (auto-verifies if user sends valid VERIFY directly to Owner's JID while Main Bot is restarting)
+- Instant ✅ reaction + Owner reply + Telegram unlock notification
+- New Owner Commands: .verifylink [number], .verifytest [number]
+
+====================================================================
+ABDUL MD v6.8.0 — MERGED, CLEANED & ENHANCED EDITION
+====================================================================
+1. Merged Duplicate Features (0 Command Collisions):
+   - Bot Branding (plugins/owner/botcustom.js): merged botdp/setppbot/botname/ownername/botbio/setbio/botdesc/botmusic/botbanner/botfooter/botpromo/botbranding
+   - Premium Manager (plugins/owner/premmanage.js): merged 4 duplicate premium plugins into one unified premx.js manager
+   - WhatsApp Pairing Hub (plugins/premium/pairhub.js): merged .pair/.connectwa + .pairqr/.qrwa + .unpair/.disconnectwa + .mybot
+   - Channel React (plugins/channel/reactch.js) & Poll Voter (plugins/channel/votepoll.js): removed 8 legacy/duplicate clones
+   - System Status (plugins/info/ping.js): merged ping + runtime + uptime + alive + sysinfo (PKT timezone + live servers/slots)
+   - Railway-Safe SysOps (plugins/owner/sysops.js): merged restart/reboot + backup/autobackup + reloadplugins
+
+2. Removed 78 Unwanted / Legacy / Broken Files:
+   - Indonesian QRIS/DANA payment tools, FakeCam commands, Indonesian JPM spam broadcast category, caribug
+   - 20 legacy Haimiya Nimbus asset-swapper plugins & security-bypass addowner-haimiya / delallowner / @verify stubs
+   - Broken Indonesian-only premium stubs & redundant older Status HD versions (swhdv2/swhdv3)
+
+3. Added Missing Essential Features:
+   - WhatsApp Owner Server Manager (plugins/owner/servers.js): .servers, .addserver, .editserver (0-50 slots), .delserver, .kickbot, .restartsub
+   - 3D Pairing Hub Shortcut (plugins/info/portal.js): .portal / .pairsite / .tgbot
+   - Group Security Dashboard (plugins/group/groupcontrol.js): .gstatus / .groupsettings
+   - Persistent servers.json added to automatic backups (lib/backup.js)
+
+====================================================================
+ABDUL MD v7.0.0 — NEW FEATURES PACK (TELEGRAM BOT + WHATSAPP MD BOT)
+====================================================================
+NEW TELEGRAM BOT FEATURES:
+  - /rch <post_url> [emojis]   -> Run ALL 8 Channel React engines from Telegram!
+  - /rchstatus                 -> Live health check of all 8 Channel React engines
+  - /votech <post_url> <opt>   -> Remote Channel Poll Voter from Telegram
+  - /newcode, /codes, /delcode -> Create & manage VIP Gift/Promo Codes
+  - /redeem <CODE> <PHONE>     -> Users redeem VIP Gift Codes directly from Telegram
+  - /lookup <923XXXXXXXXX>     -> Complete user dossier + 1-tap Verify/Prem/Restart/Kick
+  - /sendwa <PHONE> <TEXT>     -> Remote WhatsApp message sender from Telegram
+  - /wabc <MESSAGE>            -> Broadcast announcement to ALL connected WhatsApp sub-bots
+  - /analytics                 -> Top 10 WA Commands, Top 5 Referrals & VIP Stats
+  - /maint [on/off]            -> Global Maintenance Mode toggle (synced with WhatsApp)
+
+NEW WHATSAPP MD BOT FEATURES:
+  - VIP Promo/Gift Codes       -> .claimcode / .giftcode (Users) | .newcode / .vipcodes / .rmcode (Owner)
+  - Global Maintenance Mode    -> .maint on [reason] | .maint off | .maint status
+  - Custom Keyword Auto-Reply  -> .aradd <kw> | <reply>, .ardel, .arlist, .artoggle ({name}, {bot}, {time})
+  - Personal Cloud Quick Notes -> .savenote, .getnote, .mynotes, .rmnote (30 notes/user, persistent)
+  - Live Currency & Security   -> .pkr / .pkrrate / .currate (USD/PKR/SAR/AED/GBP), .genpass, .hashgen
+  - Website & API Monitor      -> .sitecheck / .checksite / .webping <url> (HTTP status + latency ms)
+  - Unified Account Dossier    -> .mydossier / .accountinfo / .myaccount
+
+
+====================================================================
+ABDUL MD v7.2.1 — FIX: TELEGRAM BOT + QR/PAIR CODE (sharp/libvips) + LIGHT UI
+====================================================================
+1. Telegram bot ne jawab kyun nahi diya:
+   - lib/tg/index.js mein SYNTAX ERROR tha (].join('\n') toota hua) -> poora Telegram module load hi nahi hota tha. Fixed.
+   - 3 aur files mein ghalat text-replace ("hai") se syntax error tha: kernel/plugins/rpg/deps.js,
+     kernel/plugins/ai/bota.js, ext/lib/translator.js. Fixed. (Ab tamam .js/.mjs files syntax-checked hain.)
+   - Telegram ab bot.js mein foran (WhatsApp/plugins se pehle) start hota hai + watchdog + network retry + "Connected: @bot" log.
+2. QR / Pair Code error "Could not load sharp ... libvips-cpp.so.42":
+   - Dockerfile: libvips42 install + sharp linux-x64 binaries pakka kiye.
+   - lib/sharpguard.js: agar phir bhi sharp na chale to jimp fallback (pairing kabhi crash nahi hogi).
+   - Website ab lamba technical error nahi dikhati, saaf Roman Urdu message dikhati hai.
+3. Website: Three.js hata diya (halka), CSS 3D cubes/tilt kam, animated cursor (dot + ring + ripple + sparkle),
+   number auto-clean (03xx -> 92xx, +, 00, spaces).

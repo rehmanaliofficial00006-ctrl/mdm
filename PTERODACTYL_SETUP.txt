@@ -1,0 +1,39 @@
+ABDUL MD — PTERODACTYL SETUP (Roman Urdu)
+
+1) PANEL SETTINGS
+   - Egg: Node.js (generic)       - Docker Image: nodejs_22 (Debian) — alpine image mat lo (sharp error aata hai)
+   - Startup command (default egg wali theek hai) — Main file: index.js  (bot.js bhi chalega)
+   - RAM: kam az kam 1 GB (2 GB behtar) | Disk: 3 GB+
+   - Port: 1 allocation chahiye sirf web pairing page ke liye. Console pairing ke liye zaroori nahi.
+
+2) UPLOAD
+   - File Manager > Upload > abdul-md-pterodactyl.zip > zip par click > Unarchive.
+   - Agar zip ke andar 85-main folder ban jaye to uske andar ki saari files bahar /home/container mein le aayen
+     (package.json seedha /home/container/package.json hona chahiye).
+   - Pehle se node_modules ho to delete kar dein (fresh install ke liye).
+
+3) .env CHECK (File Manager mein .env kholein)
+   - PAIRING_NUMBER = jis WhatsApp number ko bot banana hai (923xxxxxxxxx, + ke baghair)
+   - OWNER_NUMBER   = aapka owner number
+   - OWNER_MENU_PASSWORD = set kar diya gaya hai
+   - DATA_DIR khali rehne dein
+
+4) START > PAIRING (console se)
+   - Start dabayen. Pehli baar npm install chalega (2-5 minute).
+   - Console mein "PAIRING CODE" ka box aayega — code ABDULMD1 (ya jo PAIRING_CODE ho).
+   - Phone: WhatsApp > Settings > Linked Devices > Link a Device > "Link with phone number instead"
+     > code dalein. Connect hote hi console mein bot online ka message aa jata hai.
+   - Code 1-2 minute mein expire hota hai; na chale to Restart karein, naya code aayega.
+
+5) PAIRING (web page se, optional)
+   - Panel mein Network tab ka IP:PORT kholein: http://IP:PORT  > "Link with Code" > number dalein > Pairing Code Banayein.
+
+6) PAIR HONE KE BAAD
+   - Session /home/container/session mein save hota hai, restart par dobara pair nahi karna.
+   - Test: .menu  aur  .furirch / .haimirch / .rimurch  (list: REACT_CHANNEL_COMMANDS.txt)
+   - Naya number lagana ho to Console se Stop karein, File Manager mein session folder delete karein, PAIRING_NUMBER badlein, Start.
+
+MASLE
+   - "sharp ... libvips-cpp.so.42": node_modules delete karke Restart + image nodejs_22 (Debian).
+   - "Cannot find module": node_modules delete karke Restart.
+   - Code nahi aata: number ghalat format ya WhatsApp ne rate-limit kiya — 10 minute ruk kar Restart.

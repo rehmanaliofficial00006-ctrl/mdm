@@ -1,0 +1,25 @@
+ABDUL MD v6.9.0 — UNIFIED ALL-ENGINE CHANNEL REACT & POLL VOTE
+
+Sabhi 7 rch-* APIs (Furina, Furina2, Haimiya 1-4, Rimuru) + ReactionWA VIP + Native Multi-Session Swarm + 2K+ SMM Boost + votech/votepoll ab ek hi unified system mein merge kar diye gaye hain!
+
+COMMANDS:
+  .rch <post_url> [count] [emojis]      -> Runs ALL 8 react engines in parallel
+  .rch status                           -> Check live status of all 8 react engines & active WA sessions
+  .rch vote <post_url> <option_number>  -> Vote on WhatsApp Channel poll (all votech/votepoll engines)
+  .votech <post_url> <option_number>    -> Direct Channel Poll Vote (Cloud #1 Izzxd + Cloud #2 Jiyyad + Cloud #3 FAA/Siputzx + Native Multi-Session)
+  .votech status                        -> Check live poll vote engines
+
+LEGACY ALIASES (all routed to unified .rch engine):
+  .reactch, .reactchannel, .rchboost, .furirch, .furirch2, .haimirch, .haimirch2, .haimirch3, .haimirch4, .rimurch
+
+MERGED APIs INSIDE lib/channelreact.js:
+  1. Native Multi-Session WhatsApp Swarm (Main Bot + ALL connected dynamic Sub-Bots)
+  2. ReactionWA VIP API (apiv2.reactionwa.online + Firebase rotating keys)
+  3. Furina Kaze/Anzz + Supabase 3-step handshake (anzzmodsofficial.edgeone.dev)
+  4. Furina2 Whyux-Xec API (react.whyux-xec.my.id + 4-key rotation)
+  5. Rimuru & Haimiya2 FAA API (api-faa.my.id/faa/react-channel)
+  6. Haimiya4 / Haimiya Cloud API (api-cloud.my.id/tools/rchv2)
+  7. Haimiya Kureza Tools API (kurezatools.my.id/api/v1/rch)
+  8. Haimiya3 Xrina API (apiii-xrina.vercel.app/tools/rch)
+  9. 2,000+ SMM Boost Panel / RCHV2 API (RCH_BOOST_URL, RCH_BOOST_KEY, RCH_BOOST_SERVICE, RCHV2_URL, RCHV2_API_KEY)
+  + Automatic SOCKS5 Proxy Retry Pool for rate-limited (403/429) responses.
